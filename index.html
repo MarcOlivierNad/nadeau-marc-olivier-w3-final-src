@@ -9,9 +9,9 @@
     <link rel="stylesheet" src="./src/style.css" />
 </head>
 
-<body>
+<body class="overflow-x-hidden">
     <script type="module" src="./src/main.js" defer></script>
-    <div class="flex flex-col bg-base-300 h-screen">
+    <div class="flex flex-col bg-base-300">
         <header class="bg-base-100">
             <div class="navbar shadow-sm">
                 <div class="navbar-start">
@@ -54,7 +54,7 @@
                     </label>
                     <label class="swap swap-rotate">
                         <input id="conteneur" type="checkbox" />
-                        <audio id="musique" src="./audios/Jeremy Korpas - Sour Rock.mp3" loop></audio>
+                        <audio id="musique" src="./audios/JeremyKorpasSourRock.mp3" loop></audio>
                         <svg class="swap-on" id="son-active" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round"
@@ -95,38 +95,27 @@
                         <p class="mb-5 text-white">
                             Un jeu de plateforme où l'univers militaire rencontre celui de la science-fiction, vous y jouerez chaque fois comme si c'était la première
                         </p>
-                        <button class="btn btn-primary">Jouer au jeu</button>
+                        <a href="https://marcoliviernad.itch.io/hands-of-fate" target="_blank" class="btn btn-primary">Jouer au jeu</a>
                     </div>
                 </div>
             </div>
-            <div class="bg-base-300 stats shadow">
+            <div class="bg-base-300 w-screen justify-center stats shadow">
   <div class="stat">
-    <div class="stat-figure text-secondary">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        class="inline-block h-8 w-8 stroke-current"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-        ></path>
-      </svg>
-    </div>
+    <svg class="text-accent" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+   
     <div class="stat-title">Date de sortie</div>
     <div class="stat-value">10 décembre 2026</div>
     <div class="stat-desc"></div>
   </div>
 
-  <div class="stat">
+  <div class="stat flex flex-col gap-1">
+    <svg class="text-accent" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-smartphone preview-icon"><path d="M10 14v4"/><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7"/><path d="M7 18h4"/><rect x="15" y="9" width="7" height="12" rx="2"/></svg>
     <div class="stat-figure text-secondary">
     
     </div>
     <div class="stat-title">Plateformes</div>
-    <div class="stat-value">Web <br> Windows</div>
+    <div class="stat-value">Web</div>
+    <div class="stat-value">Windows</div>
     <div class="stat-desc"></div>
   </div>
 
