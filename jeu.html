@@ -3,16 +3,15 @@
 
 <head>
     <meta charset="UTF-8" />
-   <link rel="icon" type="image/svg+xml" href="./public/images/mains_destin.png"/>
+    <link rel="icon" type="image/svg+xml" href="./public/images/mains_destin.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeu</title>
-    <link rel="stylesheet" src="./src/style.css" />
-
+    <link rel="stylesheet" href="./src/style.css" />
 </head>
 
 <body>
     <script type="module" src="./src/main.js" defer></script>
-    <div class="flex flex-col bg-base-300 h-screen">
+    <div class="flex flex-col bg-base-300">
         <header class="bg-base-100">
             <div class="navbar shadow-sm">
                 <div class="navbar-start">
@@ -85,8 +84,87 @@
                 </div>
             </div>
         </header>
-        <main class="flex flex-grow">
-            <div class=""></div>
+        <main class="flex flex-col flex-grow">
+            <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
+                <img src="./images/univers.png"
+                    alt="Base militaire. Une cloture, des tentes, une station radio et un bâtiment principal"
+                    class="rounded-lg aspect-16/9 object-cover sm:order-2" />
+                <div class="flex gap-12 flex-col items-center justify-center">
+                    <h2 class="text-5xl text-secondary">Concept et univers</h2>
+                    <p class="text-lg text-white">
+                        En temps de guerre, vous êtes un espion se faufilant dans l'une
+                        des bases militaires les plus sécurisées d'un pays ennemi dans le
+                        but de dérober des informations confidentielles, enregistrées sur
+                        un data center, concernant leur armée. Dans ce jeu de plateforme,
+                        vous devrez éviter des pièges autant impardonnables qu'effrayants.
+                        Vous devrez aussi ramasser des objets vous permettant de mettre en
+                        marche le data center en complétant chaque niveau dans un temps
+                        imparti donné. Prêts pour le défi ?
+                    </p>
+                </div>
+            </section>
+
+            <section class="conteneur-zones w-[300vw] flex flex-row">
+                <div class="hero min-h-screen">
+                    <div class="hero-overlay">
+                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_01.png" autoplay muted
+                            loop playsinline />
+                    </div>
+                    <div class="hero-content text-neutral-content text-center">
+                        <div class="bg-black p-3 max-w-md">
+                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 1</h1>
+                            <p class="mb-5 text-white">
+                                Évitez de vous faire détecter par des caméras de surveillance
+                                dernier cri et ramassez une clé pour débloquer l'ascenseur
+                                vous menant à la zone suivante. Le tout doit être réalisé en
+                                60 secondes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero min-h-screen">
+                    <div class="hero-overlay">
+                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_02.png" autoplay muted
+                            loop playsinline />
+                    </div>
+                    <div class="hero-content text-neutral-content text-center">
+                        <div class="bg-black p-3 max-w-md">
+                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 2</h1>
+                            <p class="mb-5 text-white">
+                                Traversez une série de plateformes mobiles dressées au dessus
+                                d'épines prêts à broyer vos membres si vous mettez les pieds
+                                au sol. Encore une fois, vous avez 60 secondes pour traverser
+                                la pièce.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero min-h-screen">
+                    <div class="hero-overlay">
+                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_03.png" autoplay muted
+                            loop playsinline />
+                    </div>
+                    <div class="hero-content text-neutral-content text-center">
+                        <div class="bg-black p-3 max-w-md">
+                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 3</h1>
+                            <p class="text-white mb-5">
+                                Finalement, vous devrez démarrer la machine en remettant dans
+                                l'ordre les lettres de son mot de passe. Trouvez le code en
+                                moins de deux minutes et la partie est gagnée !
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
+                <img src="./images/wasd.png"
+                    alt="Base militaire. Une cloture, des tentes, une station radio et un bâtiment principal"
+                    class="rounded-lg aspect-16/9 object-cover sm:order-2" />
+                <div class="flex gap-12 flex-col items-center justify-center">
+                    <h2 class="text-5xl text-secondary">Contrôles</h2>
+                    <p> Se déplacer </p>
+                </div>
+            </section>
         </main>
 
         <footer class="flex flex-col items-center p-4 bg-base-100">
