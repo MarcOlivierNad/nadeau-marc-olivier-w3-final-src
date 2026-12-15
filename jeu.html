@@ -104,16 +104,21 @@
                 </div>
             </section>
 
-            <section class="conteneur-zones w-[300vw] flex flex-row">
-                <div class="hero min-h-screen">
+            <section class="conteneur-zones w-[100vw] flex flex-row">
+                <div class="hero z-2">
                     <div class="hero-overlay">
                         <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_01.png" autoplay muted
                             loop playsinline />
                     </div>
                     <div class="hero-content text-neutral-content text-center">
                         <div class="bg-black p-3 max-w-md">
-                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 1</h1>
-                            <p class="mb-5 text-white">
+                            <ul class="steps steps-vertical lg:steps-horizontal">
+                                <li class="step step-primary">Niveau 1</li>
+                                <li class="step step-primary">Niveau 2</li>
+                                <li class="step">Niveau 3</li>
+                            </ul>
+
+                            <p class="text-white">
                                 Évitez de vous faire détecter par des caméras de surveillance
                                 dernier cri et ramassez une clé pour débloquer l'ascenseur
                                 vous menant à la zone suivante. Le tout doit être réalisé en
@@ -122,15 +127,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="hero min-h-screen">
+                <div class="hero z-1 absolute">
                     <div class="hero-overlay">
                         <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_02.png" autoplay muted
                             loop playsinline />
                     </div>
                     <div class="hero-content text-neutral-content text-center">
                         <div class="bg-black p-3 max-w-md">
-                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 2</h1>
-                            <p class="mb-5 text-white">
+                            <ul class="steps steps-vertical lg:steps-horizontal">
+                                <li class="step step-primary">Niveau 1</li>
+                                <li class="step step-primary">Niveau 2</li>
+                                <li class="step">Niveau 3</li>
+                            </ul>
+                            <p class="text-white">
                                 Traversez une série de plateformes mobiles dressées au dessus
                                 d'épines prêts à broyer vos membres si vous mettez les pieds
                                 au sol. Encore une fois, vous avez 60 secondes pour traverser
@@ -139,15 +148,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="hero min-h-screen">
+                <div class="hero z-0 absolute">
                     <div class="hero-overlay">
                         <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_03.png" autoplay muted
                             loop playsinline />
                     </div>
                     <div class="hero-content text-neutral-content text-center">
-                        <div class="bg-black p-3 max-w-md">
-                            <h1 class="mb-5 text-5xl text-white font-bold">Zone 3</h1>
-                            <p class="text-white mb-5">
+                        <div class="bg-black flex flex-col p-3 max-w-md">
+                            <ul class="steps steps-vertical lg:steps-horizontal">
+                                <li class="step step-primary">Niveau 1</li>
+                                <li class="step step-primary">Niveau 2</li>
+                                <li class="step">Niveau 3</li>
+                            </ul>
+                            <p class="text-white">
                                 Finalement, vous devrez démarrer la machine en remettant dans
                                 l'ordre les lettres de son mot de passe. Trouvez le code en
                                 moins de deux minutes et la partie est gagnée !
@@ -156,15 +169,19 @@
                     </div>
                 </div>
             </section>
-            <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
-                <img src="./images/wasd.png"
-                    alt="Base militaire. Une cloture, des tentes, une station radio et un bâtiment principal"
-                    class="rounded-lg aspect-16/9 object-cover sm:order-2" />
-                <div class="flex gap-12 flex-col items-center justify-center">
-                    <h2 class="text-5xl text-secondary">Contrôles</h2>
-                    <p> Se déplacer </p>
+
+            <div class="flex z-3 gap-12 m-8 flex-col items-center justify-center">
+                <h2 class="text-5xl text-secondary">Contrôles</h2>
+                <div class="touches">
+                    Utilisez <kbd class="kbd kbd-sm">WASD</kbd> pour vous déplacer
                 </div>
-            </section>
+                <div class="touches">
+                    Utilisez <kbd class="kbd kbd-sm">E et Y</kbd> pour interagir avec
+                    les objets
+                </div>
+                <a href="./contact.html" target="_blank" class="btn btn-primary">Plus d'informations</a>
+                
+            </div>
         </main>
 
         <footer class="flex flex-col items-center p-4 bg-base-100">
