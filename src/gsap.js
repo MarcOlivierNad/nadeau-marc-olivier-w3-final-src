@@ -1,7 +1,9 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
+import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
 export function gsapAnimations() {
+
   const TITRE_COMMANDES = document.querySelector(".titre_commandes")
   const TOUCHES_WASD = document.querySelector(".touches_WASD")
   const TOUCHES_EY = document.querySelector(".touches_EY")
@@ -59,9 +61,10 @@ export function gsapAnimations() {
   });
   
   }
-  // gsap.from(".boite", {
-  //   x: 200,
-  //   rotation: 90,
-  //   duration: 1.5
-  // })
+
+  MorphSVGPlugin.convertToPath("#nuit, #jour")
+  
+ gsap.to("#jour", {morphSVG: "#nuit", duration: 0.4})
+ gsap.to("#jour", {morphSVG: "#jour", duration: 0.4})
+
 }
