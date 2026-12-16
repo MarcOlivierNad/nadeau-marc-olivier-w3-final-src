@@ -15,12 +15,14 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@fontsource/bungee-inline": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "gsap": "^3.15.1",
     "lucide": "^1.91.0",
     "morph": "^0.2.0",
+    "splittext": "^2.0.0",
     "tailwindcss": "^4.3.5"
   }
 }

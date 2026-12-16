@@ -1,7 +1,9 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
+
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin, SplitText);
 export function gsapAnimations() {
 
   const TITRE_COMMANDES = document.querySelector(".titre_commandes")
@@ -33,8 +35,7 @@ export function gsapAnimations() {
       start: "top top",
       scrub: true,
       pin: true,
-      pinSpacing: true,
-      markers: true,
+      pinSpacing: true
     },
   });
   gsap.timeline({
@@ -42,8 +43,7 @@ export function gsapAnimations() {
       trigger: ".titre_commandes",
       start: "bottom bottom",
       end: "+=700",
-      scrub: 1,
-      markers: true
+      scrub: 1
     },
   })
 
@@ -61,6 +61,19 @@ export function gsapAnimations() {
   });
   
   }
+
+  const TITRE_ACCUEIL = SplitText.create("#TITRE", { type: "chars" })
+  const TITRE_CONTENU = document.querySelector("#TITRE_ACCUEIL")
+
+console.log(TITRE_ACCUEIL)
+
+  gsap.from(TITRE_ACCUEIL.chars, {
+    opacity: 0,
+    rotation: 180,
+    duration: 0.5,
+    ease: "power4.out",
+    stagger: 0.05
+  });
 
 gsap.set("#nuit", {fill: "#ff8709"})
 gsap.set("#jour", {autoAlpha: 0})
@@ -81,5 +94,9 @@ document.querySelector(".theme-controller").addEventListener("click", () => {
 
 
 });
+
+
+
+
 
 }
