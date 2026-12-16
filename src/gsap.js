@@ -2,6 +2,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 export function gsapAnimations() {
+  const TITRE_COMMANDES = document.querySelector(".titre_commandes")
+  const TOUCHES_WASD = document.querySelector(".touches_WASD")
+  const TOUCHES_EY = document.querySelector(".touches_EY")
+  const BTN_CONTACT = document.querySelector(".btn_contact")
+  const CONTENEUR_ZONES = document.querySelector(".conteneur-zones")
+
+  if (TITRE_COMMANDES, TOUCHES_WASD, TOUCHES_EY, BTN_CONTACT, CONTENEUR_ZONES) {
+
   gsap.set(".titre_commandes", {
     autoAlpha: 0,
   });
@@ -50,7 +58,7 @@ export function gsapAnimations() {
     autoAlpha: 1,
   });
   
-
+  }
   // gsap.from(".boite", {
   //   x: 200,
   //   rotation: 90,
