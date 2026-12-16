@@ -62,9 +62,24 @@ export function gsapAnimations() {
   
   }
 
-  MorphSVGPlugin.convertToPath("#nuit, #jour")
-  
- gsap.to("#jour", {morphSVG: "#nuit", duration: 0.4})
- gsap.to("#jour", {morphSVG: "#jour", duration: 0.4})
+gsap.set("#nuit", {fill: "#ff8709"})
+gsap.set("#jour", {autoAlpha: 0})
+
+  let nuit = 0;
+document.querySelector(".theme-controller").addEventListener("click", () => {
+  if (nuit == 0) {
+    gsap.to("#nuit", { morphSVG: "#jour", fill: "#000000", duration: 0.4 });
+    nuit = 1;
+  } else {
+    gsap.to("#nuit", {
+      morphSVG: "#nuit",
+      fill: "#ff8709",
+      duration: 0.4,
+    });
+    nuit = 0;
+  }
+
+
+});
 
 }
