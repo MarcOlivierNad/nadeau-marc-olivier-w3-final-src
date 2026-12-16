@@ -1,195 +1,256 @@
 <!doctype html>
 <html lang="fr">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./public/images/mains_destin.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./public/images/mains_destin.png"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeu</title>
     <link rel="stylesheet" href="./src/style.css" />
-</head>
+  </head>
 
-<body>
+  <body class="overflow-x-hidden">
     <script type="module" src="./src/main.js" defer></script>
     <div class="flex flex-col bg-base-300">
-        <header class="bg-base-100">
-            <div class="navbar shadow-sm">
-                <div class="navbar-start">
-                    <div class="dropdown">
-                        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-                            <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h7" />
-                            </svg>
-                        </div>
-                        <ul tabindex="-1" class="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2 shadow">
-                            <li><a href="./index.html">Accueil</a></li>
-                            <li><a>Jeu</a></li>
-                            <li><a href="./contact.html">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="navbar-center">
-                    <a class="btn btn-ghost text-xl">Mains du destin</a>
-                </div>
-                <div class="navbar-end mr-2 flex gap-5">
-                    <label class="swap swap-rotate">
-                        <!-- this hidden checkbox controls the state -->
-                        <input type="checkbox" class="theme-controller" value="retro" />
-
-                        <!-- sun icon -->
-                        <svg class="swap-off h-10 w-10 fill-current" xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24">
-                            <path
-                                d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z" />
-                        </svg>
-
-                        <!-- moon icon -->
-                        <svg class="swap-on h-10 w-10 fill-current" xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24">
-                            <path
-                                d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
-                        </svg>
-                    </label>
-                    <label class="swap swap-rotate">
-                        <input id="conteneur" type="checkbox" />
-                        <audio id="musique" src="./audios/JeremyKorpasSourRock.mp3" loop></audio>
-                        <svg class="swap-on" id="son-active" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            class="lucide lucide-audio-lines preview-icon">
-                            <path d="M2 10v3" />
-                            <path d="M6 6v11" />
-                            <path d="M10 3v18" />
-                            <path d="M14 8v7" />
-                            <path d="M18 5v13" />
-                            <path d="M22 10v3" />
-                        </svg>
-                        <svg class="swap-off" id="son-desactive" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            class="lucide lucide-audio-lines-off preview-icon">
-                            <path d="M10 10v11" />
-                            <path d="M10 3v1.35" />
-                            <path d="M14 14v1" />
-                            <path d="M14 8v.35" />
-                            <path d="M18 5v7.35" />
-                            <path d="M2 10v3" />
-                            <path d="m2 2 20 20" />
-                            <path d="M22 10v3" />
-                            <path d="M6 6v11" />
-                        </svg>
-                    </label>
-                </div>
+      <header class="bg-base-100">
+        <div class="navbar shadow-sm">
+          <div class="navbar-start">
+            <div class="dropdown">
+              <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+                <svg
+                  aria-label="Menu"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h7"
+                  />
+                </svg>
+              </div>
+              <ul
+                tabindex="-1"
+                class="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2 shadow"
+              >
+                <li><a href="./index.html">Accueil</a></li>
+                <li><a>Jeu</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+              </ul>
             </div>
-        </header>
-        <main class="flex flex-col flex-grow">
-            <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
-                <img src="./images/univers.png"
-                    alt="Base militaire. Une cloture, des tentes, une station radio et un bâtiment principal"
-                    class="rounded-lg aspect-16/9 object-cover sm:order-2" />
-                <div class="flex gap-12 flex-col items-center justify-center">
-                    <h2 class="text-5xl text-secondary">Concept et univers</h2>
-                    <p class="text-lg text-white">
-                        En temps de guerre, vous êtes un espion se faufilant dans l'une
-                        des bases militaires les plus sécurisées d'un pays ennemi dans le
-                        but de dérober des informations confidentielles, enregistrées sur
-                        un data center, concernant leur armée. Dans ce jeu de plateforme,
-                        vous devrez éviter des pièges autant impardonnables qu'effrayants.
-                        Vous devrez aussi ramasser des objets vous permettant de mettre en
-                        marche le data center en complétant chaque niveau dans un temps
-                        imparti donné. Prêts pour le défi ?
-                    </p>
-                </div>
-            </section>
+          </div>
+          <div class="navbar-center">
+            <a class="btn btn-ghost text-xl">Mains du destin</a>
+          </div>
+          <div class="navbar-end mr-2 flex gap-5">
+            <label class="swap swap-rotate">
+              <!-- this hidden checkbox controls the state -->
+              <input type="checkbox" class="theme-controller" value="retro" />
 
-            <section class="conteneur-zones w-[100vw] flex flex-row">
-                <div class="hero z-2">
-                    <div class="hero-overlay">
-                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_01.png" autoplay muted
-                            loop playsinline />
-                    </div>
-                    <div class="hero-content text-neutral-content text-center">
-                        <div class="bg-black p-3 max-w-md">
-                            <ul class="steps steps-vertical lg:steps-horizontal">
-                                <li class="step step-primary">Niveau 1</li>
-                                <li class="step step-primary">Niveau 2</li>
-                                <li class="step">Niveau 3</li>
-                            </ul>
+              <!-- sun icon -->
+              <svg
+                class="swap-off h-10 w-10 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+                />
+              </svg>
 
-                            <p class="text-white">
-                                Évitez de vous faire détecter par des caméras de surveillance
-                                dernier cri et ramassez une clé pour débloquer l'ascenseur
-                                vous menant à la zone suivante. Le tout doit être réalisé en
-                                60 secondes.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero z-1 absolute">
-                    <div class="hero-overlay">
-                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_02.png" autoplay muted
-                            loop playsinline />
-                    </div>
-                    <div class="hero-content text-neutral-content text-center">
-                        <div class="bg-black p-3 max-w-md">
-                            <ul class="steps steps-vertical lg:steps-horizontal">
-                                <li class="step step-primary">Niveau 1</li>
-                                <li class="step step-primary">Niveau 2</li>
-                                <li class="step">Niveau 3</li>
-                            </ul>
-                            <p class="text-white">
-                                Traversez une série de plateformes mobiles dressées au dessus
-                                d'épines prêts à broyer vos membres si vous mettez les pieds
-                                au sol. Encore une fois, vous avez 60 secondes pour traverser
-                                la pièce.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero z-0 absolute">
-                    <div class="hero-overlay">
-                        <img class="object-cover w-screen h-[120vh]" src="./public/images/zone_03.png" autoplay muted
-                            loop playsinline />
-                    </div>
-                    <div class="hero-content text-neutral-content text-center">
-                        <div class="bg-black flex flex-col p-3 max-w-md">
-                            <ul class="steps steps-vertical lg:steps-horizontal">
-                                <li class="step step-primary">Niveau 1</li>
-                                <li class="step step-primary">Niveau 2</li>
-                                <li class="step">Niveau 3</li>
-                            </ul>
-                            <p class="text-white">
-                                Finalement, vous devrez démarrer la machine en remettant dans
-                                l'ordre les lettres de son mot de passe. Trouvez le code en
-                                moins de deux minutes et la partie est gagnée !
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+              <!-- moon icon -->
+              <svg
+                class="swap-on h-10 w-10 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
+                />
+              </svg>
+            </label>
+            <label class="swap swap-rotate">
+              <input id="conteneur" type="checkbox" />
+              <audio
+                id="musique"
+                src="./audios/JeremyKorpasSourRock.mp3"
+                loop
+              ></audio>
+              <svg
+                class="swap-on"
+                id="son-active"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-audio-lines preview-icon"
+              >
+                <path d="M2 10v3" />
+                <path d="M6 6v11" />
+                <path d="M10 3v18" />
+                <path d="M14 8v7" />
+                <path d="M18 5v13" />
+                <path d="M22 10v3" />
+              </svg>
+              <svg
+                class="swap-off"
+                id="son-desactive"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-audio-lines-off preview-icon"
+              >
+                <path d="M10 10v11" />
+                <path d="M10 3v1.35" />
+                <path d="M14 14v1" />
+                <path d="M14 8v.35" />
+                <path d="M18 5v7.35" />
+                <path d="M2 10v3" />
+                <path d="m2 2 20 20" />
+                <path d="M22 10v3" />
+                <path d="M6 6v11" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </header>
+      <main class="flex flex-col flex-grow">
+        <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
+          <img
+            src="./images/univers.png"
+            alt="Base militaire. Une cloture, des tentes, une station radio et un bâtiment principal"
+            class="rounded-lg aspect-16/9 object-cover sm:order-2"
+          />
+          <div class="flex gap-12 flex-col items-center justify-center">
+            <h2 class="text-5xl text-secondary">Concept et univers</h2>
+            <p class="text-lg text-white">
+              En temps de guerre, vous êtes un espion se faufilant dans l'une
+              des bases militaires les plus sécurisées d'un pays ennemi dans le
+              but de dérober des informations confidentielles, enregistrées sur
+              un data center, concernant leur armée. Dans ce jeu de plateforme,
+              vous devrez éviter des pièges autant impardonnables qu'effrayants.
+              Vous devrez aussi ramasser des objets vous permettant de mettre en
+              marche le data center en complétant chaque niveau dans un temps
+              imparti donné. Prêts pour le défi ?
+            </p>
+          </div>
+        </section>
 
-            <div class="flex z-3 gap-12 m-8 flex-col items-center justify-center">
-                <h2 class="text-5xl text-secondary">Contrôles</h2>
-                <div class="touches">
-                    Utilisez <kbd class="kbd kbd-sm">WASD</kbd> pour vous déplacer
-                </div>
-                <div class="touches">
-                    Utilisez <kbd class="kbd kbd-sm">E et Y</kbd> pour interagir avec
-                    les objets
-                </div>
-                <a href="./contact.html" target="_blank" class="btn btn-primary">Plus d'informations</a>
-                
+        <section class="conteneur-zones w-[300vw] flex flex-row">
+          <div class="zone-1 hero z-2 grid">
+            <div class="hero-overlay overlay-niveau-1">
+              <img
+                class="object-cover w-screen"
+                src="./public/images/zone_01.png"
+              />
             </div>
-        </main>
+            <div class="hero-content text-neutral-content text-center">
+              <div
+                id="carte_niveaux"
+                class="bg-black flex flex-col p-3 max-w-md"
+              >
+                <ul class="steps steps-vertical lg:steps-horizontal">
+                  <li class="step step-primary">Niveau 1</li>
+                  <li class="step">Niveau 2</li>
+                  <li class="step">Niveau 3</li>
+                </ul>
 
-        <footer class="flex flex-col items-center p-4 bg-base-100">
-            <p>Projet étudiant réalisé par Marc-Olivier Nadeau</p>
-            <p>Techniques d'intégration multimédia, Collège Montmorency</p>
-            <p>Non affilié aux titulaires des droits</p>
-        </footer>
+                <p class="text-white">
+                  Évitez de vous faire détecter par des caméras de surveillance
+                  dernier cri et ramassez une clé pour débloquer l'ascenseur
+                  vous menant à la zone suivante. Le tout doit être réalisé en
+                  60 secondes.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="hero z-1 grid">
+            <div class="hero-overlay overlay-niveau-2">
+              <img
+                class="object-cover w-screen h-[100vh]"
+                src="./public/images/zone_02.png"
+              />
+            </div>
+            <div class="hero-content text-neutral-content text-center">
+              <div class="bg-black p-3 flex-col flex max-w-md">
+                <ul class="steps steps-vertical lg:steps-horizontal">
+                  <li class="step step-primary">Niveau 1</li>
+                  <li class="step step-primary">Niveau 2</li>
+                  <li class="step">Niveau 3</li>
+                </ul>
+                <p class="text-white">
+                  Traversez une série de plateformes mobiles dressées au dessus
+                  d'épines prêts à broyer vos membres si vous mettez les pieds
+                  au sol. Encore une fois, vous avez 60 secondes pour traverser
+                  la pièce.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="hero z-0 grid">
+            <div class="hero-overlay">
+              <img
+                class="object-cover w-screen h-[150vh]"
+                src="./public/images/zone_03.png"
+              />
+            </div>
+            <div
+              class="hero-content flex justify-center items-center text-neutral-content text-center"
+            >
+              <div class="bg-black flex justify-center flex-col p-3 max-w-md">
+                <ul class="steps steps-vertical lg:steps-horizontal">
+                  <li class="step step-primary">Niveau 1</li>
+                  <li class="step step-primary">Niveau 2</li>
+                  <li class="step step-primary">Niveau 3</li>
+                </ul>
+                <p class="text-white">
+                  Finalement, vous devrez démarrer la machine en remettant dans
+                  l'ordre les lettres de son mot de passe. Trouvez le code en
+                  moins de deux minutes et la partie est gagnée !
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="commandes h-[200vh] flex z-3 gap-12 flex-col items-center justify-center">
+          <h2 class="titre_commandes text-5xl text-secondary flex">Contrôles</h2>
+          <div class="touches_WASD">
+            Utilisez <kbd class="kbd kbd-sm">WASD</kbd> pour vous déplacer
+          </div>
+          <div class="touches_EY">
+            Utilisez <kbd class="kbd kbd-sm">E et Y</kbd> pour interagir avec
+            les objets
+          </div>
+          <a href="./contact.html" target="_blank" class="btn_contact btn btn-primary"
+            >Plus d'informations ? Nous contacter
+          </a>
+        </div>
+      </main>
+
+      <footer class="flex flex-col items-center p-4 bg-base-100">
+        <p>Projet étudiant réalisé par Marc-Olivier Nadeau</p>
+        <p>Techniques d'intégration multimédia, Collège Montmorency</p>
+        <p>Non affilié aux titulaires des droits</p>
+      </footer>
     </div>
-</body>
-
+  </body>
 </html>
