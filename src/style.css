@@ -31,19 +31,14 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+
 }
 
-.hidden {
-  display: none;
-}
 
 body {
   font-family: bungee-inline;
 }
 
-.hero {
-  background-image: url(./videos/2026-12-14\ 13-10-05-blurred.webm);
+.active {
+  background-color: orange;
 }

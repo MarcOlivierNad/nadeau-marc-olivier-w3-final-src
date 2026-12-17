@@ -62,8 +62,11 @@ export function gsapAnimations() {
   
   }
 
+  const TITRE_CONTENU = document.querySelector("#TITRE")
+
+  if (TITRE_CONTENU) {
   const TITRE_ACCUEIL = SplitText.create("#TITRE", { type: "chars" })
-  const TITRE_CONTENU = document.querySelector("#TITRE_ACCUEIL")
+
 
 console.log(TITRE_ACCUEIL)
 
@@ -74,15 +77,38 @@ console.log(TITRE_ACCUEIL)
     ease: "power4.out",
     stagger: 0.05
   });
+  }
+
+ const interrupteur = document.querySelector(".theme-controller")
+ const icone_interrupteur = document.getElementById("interchange")
+
+// Au chargement, on vérifie le contenu du localStorage
+// et on coche le theme controller selon la condition
+ let nuit = 0;
+
 
 gsap.set("#nuit", {fill: "#ff8709"})
 gsap.set("#jour", {autoAlpha: 0})
 
-  let nuit = 0;
+ 
 document.querySelector(".theme-controller").addEventListener("click", () => {
   if (nuit == 0) {
     gsap.to("#nuit", { morphSVG: "#jour", fill: "#000000", duration: 0.4 });
     nuit = 1;
+    if (localStorage.getItem('theme') === 'dark') {
+  interrupteur.checked = true
+
+}
+
+// Au changement, on sauvegarde
+interrupteur.addEventListener("change", () => {
+  if (interrupteur.checked) {
+    localStorage.setItem('theme', 'dark')
+  } else {
+    localStorage.setItem('theme', 'light')
+
+  }
+})
   } else {
     gsap.to("#nuit", {
       morphSVG: "#nuit",
@@ -90,10 +116,17 @@ document.querySelector(".theme-controller").addEventListener("click", () => {
       duration: 0.4,
     });
     nuit = 0;
+    
   }
 
 
 });
+
+
+
+
+
+
 
 
 

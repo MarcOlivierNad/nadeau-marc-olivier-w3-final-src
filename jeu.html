@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="./src/style.css" />
   </head>
 
-  <body class="overflow-x-hidden">
+  <body data-barba="wrapper" class="overflow-x-hidden">
     <script type="module" src="./src/main.js" defer></script>
+    <script type="module" src="./src/barba.js" defer></script>
     <div class="flex flex-col bg-base-300">
       <header class="bg-base-100">
         <div class="navbar shadow-sm">
@@ -37,11 +38,11 @@
                 </svg>
               </div>
               <ul
-                tabindex="-1"
+                tabindex="0"
                 class="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2 shadow"
               >
                 <li><a href="./index.html">Accueil</a></li>
-                <li><a>Jeu</a></li>
+                <li><a class="active" href="./jeu.html">Jeu</a></li>
                 <li><a href="./contact.html">Contact</a></li>
               </ul>
             </div>
@@ -120,7 +121,7 @@
           </div>
         </div>
       </header>
-      <main class="flex flex-col flex-grow">
+      <main data-barba="container" class="flex flex-col flex-grow">
         <section class="grid gap-4 m-4 items-center sm:grid-cols-2">
           <img
             src="./images/univers.png"
@@ -129,7 +130,7 @@
           />
           <div class="flex gap-12 flex-col items-center justify-center">
             <h2 class="text-5xl text-secondary">Concept et univers</h2>
-            <p class="text-lg text-white">
+            <p class="sm:text-sm lg:text-lg text-white">
               En temps de guerre, vous êtes un espion se faufilant dans l'une
               des bases militaires les plus sécurisées d'un pays ennemi dans le
               but de dérober des informations confidentielles, enregistrées sur
@@ -142,11 +143,11 @@
           </div>
         </section>
 
-        <section class="conteneur-zones w-[300vw] flex flex-row">
+        <section class="conteneur-zones w-[300vw] flex flex-row animate-none">
           <div class="zone-1 hero z-2 grid">
             <div class="hero-overlay overlay-niveau-1">
               <img
-                class="object-cover w-screen"
+                class="object-cover w-screen h-[100vh]"
                 src="./public/images/zone_01.png"
               />
             </div>
